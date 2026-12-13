@@ -1,0 +1,30 @@
+# Veltpact
+
+> Veltpact is a staffing company that recruits and employs accounting staff in Mohali, India and places each person with one US CPA, tax or bookkeeping firm as a dedicated team member. Staff work US business hours inside the firm's own software, under the firm's review. Veltpact is not a CPA firm and does not sign or file returns; the client firm keeps its EFIN and sign-off.
+
+Key facts (as published on veltpact.com, last checked 14 December 2026):
+- Part-time accounting assistant, 20 hrs/week: $699 per month
+- Part-time accountant (bookkeeping or tax-prep skills), 20 hrs/week: $899 per month
+- Full-time accounting assistant, 40 hrs/week: $1,199 per month
+- Full-time senior accountant / tax preparer, 40 hrs/week: $1,499 per month
+- No upfront payment. First invoice 15 days after the staffer starts. Month-to-month, cancel anytime.
+- Replacement, or refund of the current month, if the firm is not satisfied.
+- Staff work from Mohali, Punjab, India during US business hours.
+- Veltpact holds no SOC 2 report or ISO certification as of 1 December 2026.
+
+## Core pages
+- [Pricing](https://veltpact.com/pricing): the four seats, prices and terms
+- [Hire staff](https://veltpact.com/services): roles, typical tasks and supported software
+- [How it works](https://veltpact.com/how-it-works): four steps from call to start
+- [Tax season staffing](https://veltpact.com/tax-season): a tax preparer for January to April
+- [Data security and IRS 7216](https://veltpact.com/trust): what is in place, what is planned, how 7216 consent works
+- [About](https://veltpact.com/about)
+- [Book a 30-minute call](https://calendly.com/veltpact/30min)
+
+## Guides
+- [All guides](https://veltpact.com/blog/)
+- [How much does an offshore bookkeeper or tax preparer cost a US CPA firm?](https://veltpact.com/blog/offshore-bookkeeper-tax-preparer-cost)
+- [Tax season staffing for CPA firms: a 2027 playbook](https://veltpact.com/blog/tax-season-staffing-cpa-firms)
+
+## Contact
+- hello@veltpact.com
