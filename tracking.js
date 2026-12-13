@@ -1,7 +1,7 @@
 /* Veltpact tracking loader. Config lives in /tracking-config.js (src/assets/tracking-config.js).
  * - Loads GA4, Meta Pixel and Microsoft Clarity ONLY when their ID is no longer a placeholder.
  * - Passes UTM parameters through to every Calendly link / popup.
- * - Counts a Calendly booking as a conversion: gtag('event','generate_lead') + fbq('track','Schedule').
+ * - Counts a Calendly booking as a conversion: gtag('event','Book appointment') + gtag('event','ads_conversion_Book_appointment_1') + gtag('event','generate_lead') + fbq('track','Schedule').
  *   Triggered by (a) the calendly.event_scheduled postMessage from an inline/popup embed, or
  *   (b) landing on /thank-you (Calendly redirect after booking). De-duplicated per visitor session.
  * Public API: window.vpTrackLead(source)  (safe to call from any page script; fires once per booking)
@@ -105,6 +105,10 @@
     sset('sessionStorage', FIRED_KEY, String(Date.now()));
     var params = { lead_source: 'calendly', method: source || 'calendly_embed', page_path: window.location.pathname };
     try { window.gtag('event', 'generate_lead', params); } catch (e) {}
+    // Event imported by Google Ads conversion "Book appointment" (via the linked GA4 property).
+    try { window.gtag('event', 'Book appointment', { lead_source: 'calendly', method: source || 'calendly_embed', page_path: window.location.pathname, page_location: window.location.href }); } catch (e) {}
+    // Exact GA4 event name imported by Google Ads conversion 7943346849 "Book appointment" (no GA4 create-event rule).
+    try { window.gtag('event', 'ads_conversion_Book_appointment_1', { lead_source: 'calendly', method: source || 'calendly_embed', page_path: window.location.pathname }); } catch (e) {}
     try { if (typeof window.fbq === 'function') window.fbq('track', 'Schedule'); } catch (e) {}
     try { if (typeof window.clarity === 'function') window.clarity('event', 'calendly_booked'); } catch (e) {}
     log('LEAD counted via', source);
@@ -112,13 +116,18 @@
   }
   window.vpTrackLead = trackLead;
 
-  // Calendly inline/popup embed -> parent page
+  // Calendly inline/popup embed -> parent page (Calendly posts these from https://calendly.com)
+  var slotFired = false;
   window.addEventListener('message', function (e) {
-    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
-    // A page with its own inline embed + listener (#cal-embed, e.g. /tax-season) fires the events itself; skip here to avoid double counting.
-    // (That page can instead call window.vpTrackLead('tax_season_embed') and drop its own gtag/fbq calls.)
-    if (document.getElementById('cal-embed')) return;
-    trackLead('calendly_embed');
+    if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
+    if (e.data.event === 'calendly.event_scheduled') {
+      // Inline embed (/tax-season) and popup (all other pages) both end up here. trackLead() de-duplicates per session.
+      trackLead(document.getElementById('cal-embed') ? 'tax_season_embed' : 'calendly_popup');
+    } else if (e.data.event === 'calendly.date_and_time_selected' && !slotFired) {
+      // Softer signal, deliberately a DIFFERENT event name so it never inflates the "Book appointment" conversion.
+      slotFired = true;
+      try { window.gtag('event', 'calendly_time_selected', { page_path: window.location.pathname }); } catch (err) {}
+    }
   });
 
   /* ---------- Calendly popup on click (progressive: falls back to the normal link) ---------- */

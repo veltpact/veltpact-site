@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/styles.css?v=3">
 <!-- TRACKING (GA4 / Meta Pixel / Clarity): all IDs are set in /tracking-config.js (src/assets/tracking-config.js). Placeholder IDs = tag not loaded. -->
 <script src="/tracking-config.js?v=1"></script>
-<script src="/tracking.js?v=1" defer></script>
+<script src="/tracking.js?v=2" defer></script>
 
 </head>
 <body>
@@ -185,28 +185,8 @@
   };
   document.head.appendChild(s);
 
-  // Fire the conversion once when Calendly reports a booked event. Everything is guarded, so a missing tracker never breaks the page.
-  // If the sitewide tracker (tracking.js) is loaded, use its vpTrackLead (de-duplicated per session; fires gtag generate_lead,
-  // fbq Schedule and the Clarity event). Otherwise fall back to calling gtag/fbq directly, only if they exist.
-  var fired = false;
-  window.addEventListener('message', function (e) {
-    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
-    if (fired) return;
-    fired = true;
-    if (typeof window.vpTrackLead === 'function') {
-      try { window.vpTrackLead('tax_season_embed'); return; } catch (err) {}
-    }
-    try {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', { lead_source: 'calendly', method: 'tax_season_embed', page_path: window.location.pathname });
-      }
-    } catch (err) {}
-    try {
-      if (typeof window.fbq === 'function') {
-        window.fbq('track', 'Schedule');
-      }
-    } catch (err) {}
-  });
+  // Booking conversion (gtag 'Book appointment', Meta Schedule, Clarity) is fired by the sitewide /tracking.js
+  // from Calendly's calendly.event_scheduled postMessage, so nothing more is needed here.
 })();
 </script>
 

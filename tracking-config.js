@@ -9,7 +9,7 @@
  *   clarityProjectId : Clarity > Settings > Setup > Project ID                  e.g. k3x9ab12cd
  * ========================================================================== */
 window.VELTPACT_TRACKING = {
-  ga4MeasurementId: 'G-XXXXXXXXXX',   // PLACEHOLDER - replace with real GA4 Measurement ID
+  ga4MeasurementId: 'G-WP08XRYNZ6',   // PLACEHOLDER - replace with real GA4 Measurement ID
   metaPixelId: 'XXXXXXXXXXXXXXX',     // PLACEHOLDER - replace with real Meta Pixel ID
   clarityProjectId: 'XXXXXXXXXX',     // PLACEHOLDER - replace with real Clarity Project ID
 
