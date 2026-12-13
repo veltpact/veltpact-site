@@ -10,8 +10,10 @@
  * ========================================================================== */
 window.VELTPACT_TRACKING = {
   ga4MeasurementId: 'G-WP08XRYNZ6',   // PLACEHOLDER - replace with real GA4 Measurement ID
-  metaPixelId: 'XXXXXXXXXXXXXXX',     // PLACEHOLDER - replace with real Meta Pixel ID
-  clarityProjectId: 'XXXXXXXXXX',     // PLACEHOLDER - replace with real Clarity Project ID
+  metaPixelId: '',                    // empty or placeholder = Meta Pixel NOT loaded. Put the real Meta Pixel ID (digits) here to turn it on.
+  pixelId: '',                        // alias for metaPixelId (used only if metaPixelId is empty); empty = Meta Pixel NOT loaded
+  clarityProjectId: '',               // empty or placeholder = Microsoft Clarity NOT loaded. Put the real Clarity Project ID here to turn it on.
+  clarityId: '',                      // alias for clarityProjectId (used only if clarityProjectId is empty); empty = Microsoft Clarity NOT loaded
 
   // Calendly (not an ID, rarely changes)
   calendlyUrl: 'https://calendly.com/veltpact/30min',

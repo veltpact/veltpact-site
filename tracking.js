@@ -12,8 +12,10 @@
   var log = function () { if (C.debug && window.console) console.log.apply(console, ['[vp-tracking]'].concat([].slice.call(arguments))); };
 
   var GA = /^G-[A-Z0-9]{6,14}$/.test(C.ga4MeasurementId || '') && !/^G-X+$/i.test(C.ga4MeasurementId) ? C.ga4MeasurementId : '';
-  var PX = /^[0-9]{8,20}$/.test(C.metaPixelId || '') ? C.metaPixelId : '';
-  var CL = /^[a-z0-9]{8,12}$/.test(C.clarityProjectId || '') && !/^x+$/i.test(C.clarityProjectId) ? C.clarityProjectId : '';
+  var PXr = C.metaPixelId || C.pixelId || '';
+  var PX = /^[0-9]{8,20}$/.test(PXr) ? PXr : '';
+  var CLr = C.clarityProjectId || C.clarityId || '';
+  var CL = /^[a-z0-9]{8,12}$/.test(CLr) && !/^x+$/i.test(CLr) ? CLr : '';
   var CAL = C.calendlyUrl || 'https://calendly.com/veltpact/30min';
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   var STORE_KEY = 'vp_utm', FIRED_KEY = 'vp_lead_fired', TTL = 7 * 24 * 3600 * 1000;
