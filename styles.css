@@ -1,11 +1,11 @@
-:root{--ink:#0E1524;--ink2:#18223A;--gold:#E3B93C;--gold-d:#C99E22;--paper:#FFFFFF;--mist:#F4F5F8;--line:#E4E7EE;--text:#3B4456;--muted:#6B7488;--ok:#1E8E5A;
+:root{--ink:#0E1524;--ink2:#18223A;--gold:#E3B93C;--gold-d:#C99E22;--gold-text:#8A6500;--paper:#FFFFFF;--mist:#F4F5F8;--line:#E4E7EE;--text:#3B4456;--muted:#6B7488;--ok:#1E8E5A;
 --sans:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--text);font:400 16.5px/1.65 var(--sans)}
 img,svg{max-width:100%;display:block}
 a{color:var(--ink);text-underline-offset:3px}
-a:hover{color:var(--gold-d)}
+a:hover{color:var(--gold-text)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:3px}
 h1,h2,h3{color:var(--ink);line-height:1.18;font-weight:700;letter-spacing:-.022em;margin:0 0 .55em}
 h1{font-size:clamp(2.2rem,4.8vw,3.6rem)}
@@ -19,7 +19,7 @@ ul{padding-left:1.2em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:20}
 .skip:focus{left:8px}
-.eyebrow{display:inline-block;font:600 .76rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin-bottom:16px}
+.eyebrow{display:inline-block;font:600 .76rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);margin-bottom:16px}
 .lead{font-size:1.14rem;color:var(--text);max-width:44rem}
 .muted{color:var(--muted)}
 /* wordmark */
@@ -36,7 +36,8 @@ ul{padding-left:1.2em}
 .nav-list{display:flex;gap:24px;align-items:center;list-style:none;margin:0;padding:0}
 .nav-list a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.93rem}
 .nav-list a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--gold)}
-.nav-toggle,.nav-burger{display:none}
+.nav-burger{display:none}
+.nav-burger:focus-visible{outline-color:var(--ink)}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff!important;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:999px;border:2px solid var(--ink);transition:.15s;font-size:.98rem}
 .btn:hover{background:var(--ink2);transform:translateY(-1px)}
@@ -63,7 +64,7 @@ section{padding:84px 0}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
 .card p:last-child{margin-bottom:0}
 .dark .card{background:var(--ink2);border-color:#283454}
-.icon{width:44px;height:44px;border-radius:12px;background:#FBF3DA;color:var(--gold-d);display:grid;place-items:center;font-weight:700;margin-bottom:16px;font-size:1.05rem}
+.icon{width:44px;height:44px;border-radius:12px;background:#FBF3DA;color:var(--gold-text);display:grid;place-items:center;font-weight:700;margin-bottom:16px;font-size:1.05rem}
 .dark .icon{background:rgba(227,185,60,.14)}
 /* hero */
 .hero{padding:80px 0 72px;background:radial-gradient(1200px 500px at 85% -10%,#FBF3DA 0,transparent 60%),#fff}
@@ -88,7 +89,7 @@ section{padding:84px 0}
 .strip span{color:var(--muted);font-weight:500;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
 /* roles */
 .role h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.role h3 small{font-weight:600;color:var(--gold-d);font-size:.85rem;white-space:nowrap}
+.role h3 small{font-weight:600;color:var(--gold-text);font-size:.85rem;white-space:nowrap}
 .role ul{margin:12px 0 18px;padding-left:1.1em;font-size:.95rem}
 .role a.more{font-weight:600;text-decoration:none}
 /* risk band */
@@ -138,7 +139,7 @@ section{padding:84px 0}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
 summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold-d);font-size:1.3rem;line-height:1}
+summary::after{content:"+";color:var(--gold-text);font-size:1.3rem;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin:12px 0 0}
 /* page hero */
@@ -171,16 +172,19 @@ table.data th{color:var(--ink);font-weight:600;background:var(--mist)}
 @media (max-width:900px){
   .hero-grid,.g2,.g3,.sec-list,.steps{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .nav-burger{display:block;font-size:1.5rem;cursor:pointer;color:var(--ink);padding:6px}
+  .nav-burger{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;font:inherit;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink);background:none;border:0;border-radius:8px;padding:6px}
   .nav-list{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:flex-start;padding:16px 24px 24px;gap:14px;border-bottom:1px solid var(--line)}
-  .nav-toggle:checked~.nav-list{display:flex}
+  .nav-burger[aria-expanded=true]~.nav-list{display:flex}
+  html:not(.js) .nav-burger{display:none}
+  html:not(.js) .header-inner{flex-wrap:wrap}
+  html:not(.js) .nav-list{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:8px 16px;padding:8px 0;border:0}
   .topbar-inner span:first-child{display:none}
   section{padding:60px 0}
 }
 @media (max-width:560px){.plans,.g4,.steps.s4,.footer-grid{grid-template-columns:1fr}.hero{padding:48px 0}.wordmark{font-size:1.45rem}}
 .hint{font-size:.88rem;color:var(--muted)}
 /* v3: imagery, icons, software strip */
-.ic{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#FBF3DA;color:var(--gold-d);margin-bottom:16px;flex:none}
+.ic{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#FBF3DA;color:var(--gold-text);margin-bottom:16px;flex:none}
 .ic svg{width:22px;height:22px}
 .dark .ic,.sec-item .ic{background:rgba(227,185,60,.14);color:var(--gold)}
 .hero-media{position:relative}
@@ -220,3 +224,5 @@ table.data th{color:var(--ink);font-weight:600;background:var(--mist)}
 .seat-float dl{display:none}
 .seat-float .seat-price{border-top:0;padding-top:14px}
 @media (max-width:900px){.hero-img{aspect-ratio:4/3}.seat-float{position:relative;left:auto;bottom:auto;width:auto;margin:-50px 16px 0}}
+/* v4: darker gold for text on light backgrounds (#8A6500); dark sections keep the original gold */
+.dark .eyebrow,.dark .icon,.dark summary::after,.dark .role h3 small,.cta-final .eyebrow{color:var(--gold-d)}

@@ -24,9 +24,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 <!-- TRACKING (GA4 / Meta Pixel / Clarity): all IDs are set in /tracking-config.js (src/assets/tracking-config.js). Placeholder IDs = tag not loaded. -->
 <script src="/tracking-config.js?v=1"></script>
+<script src="/nav.js?v=1"></script>
 <script src="/tracking.js?v=2" defer></script>
 <script type="application/ld+json">
 {
@@ -39,7 +40,7 @@
       "url": "https://veltpact.com",
       "email": "hello@veltpact.com",
       "telephone": "+1-773-862-8115",
-      "logo": "https://veltpact.com/og.png",
+      "logo": "https://veltpact.com/img/veltpact-logo.svg",
       "description": "Veltpact provides dedicated offshore bookkeepers, accountants and tax preparers for US CPA firms. They work US hours in your firm's own software. Part-time from $699/mo, full-time from $1,199/mo. No upfront payment.",
       "address": {
         "@type": "PostalAddress",
@@ -76,9 +77,8 @@
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Veltpact home"><span class="wordmark "><span>veltpact</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 19l7-7 7 7" fill="none" stroke="#E3B93C" stroke-width="2.4"/></svg></span></a>
     <nav aria-label="Main">
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" tabindex="-1">
-      <label for="nav-toggle" class="nav-burger"><span class="sr">Menu</span><span aria-hidden="true">☰</span></label>
-      <ul class="nav-list"><li><a href="/services">Hire staff</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trust">Data security</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a class="btn btn-sm" href="https://calendly.com/veltpact/30min" target="_blank" rel="noopener">Book a free call</a></li></ul>
+      <button type="button" class="nav-burger" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span aria-hidden="true">☰</span></button>
+      <ul class="nav-list" id="main-nav"><li><a href="/services">Hire staff</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/trust">Data security</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a class="btn btn-sm" href="https://calendly.com/veltpact/30min" target="_blank" rel="noopener">Book a free call</a></li></ul>
     </nav>
   </div>
 </header>
@@ -163,7 +163,7 @@
 
 <div class="risk">
   <div class="wrap risk-inner">
-    <div><h2>Risk-free start: no upfront payment.</h2><p>Your first invoice arrives 15 days after your staffer starts. Month-to-month, cancel anytime.</p></div>
+    <div><h2>No upfront payment. First invoice 15 days after your staffer starts.</h2><p>Month-to-month. Cancel anytime.</p></div>
     <a class="btn" href="https://calendly.com/veltpact/30min" target="_blank" rel="noopener">Book a free call</a>
   </div>
 </div>
@@ -219,9 +219,9 @@
   <div class="wrap grid g2" style="gap:48px;align-items:start">
     <div>
       <p class="eyebrow" style="color:var(--gold)">Data security &amp; IRS §7216</p>
-      <h2 id="sec-h">Your client data stays in your systems.</h2>
+      <h2 id="sec-h">Your firm controls access to client data.</h2>
       <p>Sending tax work to staff outside the US means your clients must give written consent first, under IRS rule §7216. We give you a consent template and help you track it, so your firm stays on the right side of the rule.</p>
-      <p>We only list controls that are in place today. We hold no SOC 2 report or ISO certification, and we won't claim one.</p>
+      <p>We only list controls that are in place today. A written security plan, virtual desktops and background checks are still planned. We hold no SOC 2 report or ISO certification, and we won't claim one.</p>
       <p><a href="/trust">Read the full data security page →</a></p>
       <div class="media-frame dark-frame"><img src="/img/secure-workstation.webp" alt="Workstation showing a lock screen with a two-factor authentication code on a phone beside it" width="1152" height="864" class="" loading="lazy" decoding="async"></div>
     </div>

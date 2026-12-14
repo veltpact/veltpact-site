@@ -24,9 +24,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 <!-- TRACKING (GA4 / Meta Pixel / Clarity): all IDs are set in /tracking-config.js (src/assets/tracking-config.js). Placeholder IDs = tag not loaded. -->
 <script src="/tracking-config.js?v=1"></script>
+<script src="/nav.js?v=1"></script>
 <script src="/tracking.js?v=2" defer></script>
 
 <script type="application/ld+json">
@@ -160,9 +161,8 @@
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Veltpact home"><span class="wordmark "><span>veltpact</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 19l7-7 7 7" fill="none" stroke="#E3B93C" stroke-width="2.4"/></svg></span></a>
     <nav aria-label="Main">
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" tabindex="-1">
-      <label for="nav-toggle" class="nav-burger"><span class="sr">Menu</span><span aria-hidden="true">☰</span></label>
-      <ul class="nav-list"><li><a href="/services">Hire staff</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/pricing" aria-current="page">Pricing</a></li><li><a href="/trust">Data security</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a class="btn btn-sm" href="https://calendly.com/veltpact/30min" target="_blank" rel="noopener">Book a free call</a></li></ul>
+      <button type="button" class="nav-burger" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span aria-hidden="true">☰</span></button>
+      <ul class="nav-list" id="main-nav"><li><a href="/services">Hire staff</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/pricing" aria-current="page">Pricing</a></li><li><a href="/trust">Data security</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a class="btn btn-sm" href="https://calendly.com/veltpact/30min" target="_blank" rel="noopener">Book a free call</a></li></ul>
     </nav>
   </div>
 </header>
@@ -171,6 +171,8 @@
   <p class="eyebrow">Pricing</p>
   <h1>Offshore accounting staff pricing for CPA firms: flat monthly seats</h1>
   <p class="lead">Flat monthly prices, no upfront payment. Every seat is a dedicated person working only for your firm, during US business hours, in your software.</p>
+  <div class="actions"><a class="btn btn-gold" href="https://calendly.com/veltpact/30min" target="_blank" rel="noopener">Book a free call</a></div>
+  <ul class="ticks"><li>Part-time from <strong>$699/month</strong>, full-time from <strong>$1,199/month</strong></li><li>No upfront payment. First invoice 15 days after your staffer starts</li></ul>
 </div></section>
 
 <section aria-labelledby="plans-h">
@@ -209,7 +211,7 @@
   <div class="wrap cta-final-inner">
     <div><h2 id="final-h">Add a trained accountant to your firm this month.</h2>
     <p>No upfront payment. Your first invoice comes 15 days after your staffer starts.</p></div>
-    <div class="actions"><a class="btn btn-gold" href="https://calendly.com/veltpact/30min" target="_blank" rel="noopener">Book a 30-minute call</a><a class="btn btn-ghost-light" href="/pricing">See pricing</a></div>
+    <div class="actions"><a class="btn btn-gold" href="https://calendly.com/veltpact/30min" target="_blank" rel="noopener">Book a free call</a></div>
   </div>
 </section>
 <footer class="site-footer">
