@@ -3,7 +3,9 @@
  * - Passes UTM parameters through to every Calendly link / popup.
  * - Counts a Calendly booking as a conversion: gtag('event','Book appointment') + gtag('event','ads_conversion_Book_appointment_1') + gtag('event','generate_lead') + fbq('track','Schedule').
  *   Triggered by (a) the calendly.event_scheduled postMessage from an inline/popup embed, or
- *   (b) landing on /thank-you (Calendly redirect after booking). De-duplicated per visitor session.
+ *   (b) landing on /thank-you ONLY when the URL carries Calendly invitee parameters (invitee_uuid, or
+ *       invitee_email / event_type_uuid), i.e. a real Calendly redirect after booking. A plain /thank-you
+ *       visit (direct load, refresh, bookmark, bot) fires nothing. De-duplicated per visitor session.
  * Public API: window.vpTrackLead(source)  (safe to call from any page script; fires once per booking)
  */
 (function () {
@@ -153,9 +155,17 @@
     } else { a.setAttribute('href', withParams(a.getAttribute('href'))); loadWidget(); } // not ready: let the normal link open
   }, false);
 
+  // Calendly appends invitee_uuid / invitee_email / event_type_uuid (and names) when it redirects after a booking.
+  function calendlyRedirect() {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      return ['invitee_uuid', 'invitee_email', 'event_type_uuid'].some(function (k) { return !!q.get(k); });
+    } catch (e) { return false; }
+  }
+
   function ready() {
     decorateLinks();
-    if (/^\/thank-you(\.html)?\/?$/.test(window.location.pathname)) trackLead('thank_you_redirect');
+    if (/^\/thank-you(\.html)?\/?$/.test(window.location.pathname) && calendlyRedirect()) trackLead('thank_you_redirect');
     if (C.calendlyPopup) (window.requestIdleCallback || function (f) { return setTimeout(f, 1500); })(loadWidget);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();

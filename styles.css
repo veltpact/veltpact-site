@@ -226,3 +226,10 @@ table.data th{color:var(--ink);font-weight:600;background:var(--mist)}
 @media (max-width:900px){.hero-img{aspect-ratio:4/3}.seat-float{position:relative;left:auto;bottom:auto;width:auto;margin:-50px 16px 0}}
 /* v4: darker gold for text on light backgrounds (#8A6500); dark sections keep the original gold */
 .dark .eyebrow,.dark .icon,.dark summary::after,.dark .role h3 small,.cta-final .eyebrow{color:var(--gold-d)}
+/* v5: sticky mobile booking bar (under 768px). Hidden on /404 and /thank-you, which do not include it. */
+.sticky-cta{display:none}
+@media (max-width:767px){
+  .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:rgba(14,21,36,.97);border-top:1px solid #222D47;box-shadow:0 -6px 20px -10px rgba(0,0,0,.5)}
+  .sticky-cta .btn{flex:1;justify-content:center;min-height:48px}
+  body.has-sticky-cta{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
